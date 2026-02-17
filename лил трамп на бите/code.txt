@@ -1,0 +1,16 @@
+def send_welcome(message):
+        print(message.text)                  Текст сообщения
+        print(message.message_id)            ID сообщения
+        print(message.from_user.id)          Telegram ID пользователя
+        print(message.chat.id)               ID чата
+        print(message.from_user.username)    @username пользователя
+        print(message.from_user.first_name)  Имя пользователя
+        print(message.date)                  Время (в Unix-формате)
+        print(message.from_user.last_name)   Фамилия (если указана)
+        print(message.photo)                 Список объектов PhotoSize (если прислали фото)
+        print(message.document)              Документ (если прислали файл)
+        print(message.video)                 Видео
+        print(message.voice)                 Голосовое сообщение
+        print(message.contact.phone_number)  Номер телефона
+        print(message.contact.first_name)    Имя, прикреплённое к контакту
+        print(message.contact.user_id)       Telegram ID владельца номера (если он в Telegram)

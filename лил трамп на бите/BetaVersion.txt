@@ -1,0 +1,62 @@
+import telebot
+import random
+import os
+
+bot = telebot.TeleBot("TOKEN")
+
+hello5 = [
+       "Здравствуй! Готов начать работу?",
+       "Добро пожаловать! Что будем делать?",
+       "Привет! Рад тебя видеть 😊",
+       "👋 Привет! Я твой помощник. Чем могу помочь сегодня?",
+       "Привет! Надеюсь, у тебя отличное настроение! чем планируете занятся сегодня?",
+]
+
+@bot.message_handler(commands=['pass_word'])
+def gen_pass(message):
+    pass_length = 10
+    elements = "_*@123456789"
+    password = ""
+    for i in range(pass_length):
+        password += random.choice(elements)
+    bot.reply_to(message, password)
+    
+@bot.message_handler(commands=['start'])
+def send_hello(message):
+        h5 = random.choice(hello5)    
+        bot.reply_to(message, h5)
+    
+@bot.message_handler(commands=['bye'])
+def send_bye(message):
+        bot.reply_to(message, "Пока! Удачи!")
+
+@bot.message_handler(commands=['help'])
+def send_bye(message):
+        bot.reply_to(message, 
+"""
+/start - приведствие (старт)
+/bye - прощание
+/pass_word - создает пороль из 10 символов
+/help - список команд
+/heh (цифра) - спамит he числом которым вы задали, лимит 2000
+/mem - отправляем смешную картинку
+""")       
+    
+@bot.message_handler(commands=['heh'])
+def send_heh(message):
+        count_heh = int(message.text.split()[1]) if len(message.text.split()) > 1 else 5
+        bot.reply_to(message, "he" * count_heh)
+
+@bot.message_handler(commands=['mem'])
+def send_mem(message):
+    names_files = os.listdir('image')
+    with open(f'image/{random.choice(names_files)}', 'rb') as f:  
+        bot.send_photo(message.chat.id, f)    
+    
+@bot.message_handler(func=lambda message: True)
+def echo_all(message):
+        bot.reply_to(message, message.text)
+
+
+    
+bot.polling()
